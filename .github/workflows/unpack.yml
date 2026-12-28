@@ -11,16 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack package into repository root
+      - name: Flatten package into repository root
         run: |
           set -e
           unzip -o clawhunt-14711-icon-system.zip -d _unpacked
-          ls -R _unpacked
-          cp -a _unpacked/. .
-          rm -rf _unpacked
+          if [ -d _unpacked/clawhunt-14711-icon-system ]; then cp -a _unpacked/clawhunt-14711-icon-system/. .; else cp -a _unpacked/. .; fi
+          rm -rf _unpacked clawhunt-14711-icon-system
+          ls -R icons font inputs reference screenshots
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           git status --short
-          git diff --cached --quiet || git commit -m 'Unpack icon system package for individual file access'
+          git diff --cached --quiet || git commit -m 'Flatten icon system package to repository root'
           git push
