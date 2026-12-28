@@ -1,0 +1,15 @@
+{
+  "name": "northstar-icons",
+  "version": "1.0.0",
+  "iconCount": 48,
+  "grid": 24,
+  "safeArea": 2,
+  "stroke": {"default": 2, "min": 1.25, "max": 2.75, "cap": "round", "join": "round"},
+  "previewSizes": [16, 20, 24, 32, 48],
+  "cardPreview": {"min": 16, "max": 64, "default": 32},
+  "font": {"family": "Northstar Icons", "files": ["font/northstar-icons.woff2", "font/northstar-icons.woff", "font/northstar-icons.ttf"], "css": "font/northstar-icons.css", "classPrefix": "ns-", "baseClass": "ns-icon", "codepointRange": "U+E001..U+E030", "codepoints": "font/codepoints.json", "unitsPerEm": 1000},
+  "svg": {"directory": "icons/", "sprite": "icons/northstar-sprite.svg", "symbolIdPattern": "icon-{name}", "viewBox": "0 0 24 24"},
+  "color": {"light": {"background": "#f6f7fb", "surface": "#ffffff", "text": "#172033", "primary": "#3157d5"}, "dark": {"background": "#101522", "surface": "#192033", "text": "#f2f5ff", "primary": "#9db8ff"}},
+  "radius": {"card": 18, "panel": 20, "control": 12},
+  "accessibility": {"minTargetPx": 44, "focusOutlinePx": 3, "liveRegion": "polite"}
+}

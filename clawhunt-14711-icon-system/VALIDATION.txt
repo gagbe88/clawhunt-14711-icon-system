@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "icons": 48,
+  "standaloneSvg": 48,
+  "spriteSymbols": 48,
+  "fontGlyphs": 48,
+  "codepointRange": "U+E001..U+E030",
+  "categories": 16,
+  "rubricChecks": 44,
+  "screenshots": 5,
+  "externalResources": 0
+}
