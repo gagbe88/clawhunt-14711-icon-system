@@ -1,0 +1,26 @@
+name: unpack
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/unpack.yml'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack package into repository root
+        run: |
+          set -e
+          unzip -o clawhunt-14711-icon-system.zip -d _unpacked
+          ls -R _unpacked
+          cp -a _unpacked/. .
+          rm -rf _unpacked
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git diff --cached --quiet || git commit -m 'Unpack icon system package for individual file access'
+          git push
